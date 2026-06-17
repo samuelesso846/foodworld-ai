@@ -1,0 +1,23 @@
+<%
+const content = `
+<div class="breadcrumb">
+  <a href="/">Accueil</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore">Explorer</a> <span class="breadcrumb-sep">›</span>
+  <span>${continent.name_fr}</span>
+</div>
+<div class="section">
+  <h1 class="section-title">${continent.emoji || '🌍'} ${continent.name_fr}</h1>
+  <p class="section-sub">Sélectionnez un pays pour découvrir ses spécialités culinaires</p>
+  <div class="countries-grid">
+    ${countries.map(c => `
+      <a href="/explore/${continent.slug}/${c.slug}" class="country-card">
+        <div class="country-flag">${c.flag_emoji || '🏳️'}</div>
+        <div class="country-name">${c.name_fr}</div>
+        <div class="country-count">${c.dish_count} plat(s)</div>
+      </a>
+    `).join('')}
+  </div>
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query: '' }) %>

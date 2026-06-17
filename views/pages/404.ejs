@@ -1,0 +1,11 @@
+<%
+const content = `
+<div style="text-align:center;padding:8rem 2rem">
+  <div style="font-size:5rem;margin-bottom:1rem">🍽️</div>
+  <h1>Page introuvable</h1>
+  <p style="color:var(--text-light);margin:1rem 0 2rem">Ce plat n'est pas dans notre carte...</p>
+  <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title: 'Page introuvable', user, query: '' }) %>

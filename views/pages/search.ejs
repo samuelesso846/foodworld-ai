@@ -1,0 +1,38 @@
+<%
+const content = `
+<div class="search-header">
+  <h1>Résultats pour "${query}"</h1>
+</div>
+<div class="search-results">
+  <p class="search-count">${results.length} résultat(s) trouvé(s)</p>
+  ${results.length === 0 ? `
+    <div style="text-align:center;padding:4rem;color:var(--text-light)">
+      <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+      <h2 style="margin-bottom:0.5rem">Aucun résultat</h2>
+      <p>Essayez un autre terme ou <a href="/explore" style="color:var(--green-mid)">explorez par continent</a>.</p>
+    </div>
+  ` : `
+  <div class="dishes-grid">
+    ${results.map(d => `
+      <a href="/explore/${d.continent_slug}/${d.country_slug}/${d.region_slug}/${d.slug}" class="dish-card">
+        <div class="dish-card-img">🍽️</div>
+        <div class="dish-card-body">
+          <div class="dish-card-meta">
+            <span class="tag tag-green">${d.flag_emoji} ${d.country_name}</span>
+            ${d.meal_type ? `<span class="tag tag-gray">${d.meal_type.replace('_',' ')}</span>` : ''}
+          </div>
+          <h3>${d.name}</h3>
+          <p>${d.description || ''}</p>
+        </div>
+        <div class="dish-card-footer">
+          <span class="dish-calories"><strong>${d.calories_per_portion || '?'}</strong> kcal</span>
+          <span class="btn-dish">Voir →</span>
+        </div>
+      </a>
+    `).join('')}
+  </div>
+  `}
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query }) %>

@@ -1,0 +1,53 @@
+<%
+const content = `
+<div class="breadcrumb">
+  <a href="/">Accueil</a>
+  <span class="breadcrumb-sep">›</span>
+  <span>Explorer</span>
+</div>
+
+<div class="section">
+  <h1 class="section-title">Explorer le monde</h1>
+  <p class="section-sub">Naviguez de continent en pays, de pays en région ou ethnie, et découvrez chaque plat en détail</p>
+
+  <div class="continents-grid">
+    ${continents.map(c => `
+      <a href="/explore/${c.slug}" class="continent-card">
+        <div class="continent-emoji">${c.emoji || '🌍'}</div>
+        <div class="continent-name">${c.name_fr}</div>
+        <div class="continent-count">${c.country_count} pays</div>
+      </a>
+    `).join('')}
+  </div>
+</div>
+
+${popularDishes.length > 0 ? `
+<div style="background:var(--white);padding:0.5rem 0;">
+  <div class="section">
+    <h2 class="section-title">Plats les plus explorés</h2>
+    <p class="section-sub">Commencez votre voyage culinaire</p>
+    <div class="dishes-grid">
+      ${popularDishes.map(d => `
+        <a href="/explore/${d.continent_slug}/${d.country_slug}/${d.region_slug || 'general'}/${d.slug}" class="dish-card">
+          <div class="dish-card-img">🍽️</div>
+          <div class="dish-card-body">
+            <div class="dish-card-meta">
+              <span class="tag tag-green">${d.flag_emoji} ${d.country_name}</span>
+              ${d.meal_type ? `<span class="tag tag-gray">${d.meal_type.replace('_', ' ')}</span>` : ''}
+            </div>
+            <h3>${d.name}</h3>
+            <p>${d.description || ''}</p>
+          </div>
+          <div class="dish-card-footer">
+            <span class="dish-calories"><strong>${d.calories_per_portion || '?'}</strong> kcal</span>
+            <span class="btn-dish">Voir le plat →</span>
+          </div>
+        </a>
+      `).join('')}
+    </div>
+  </div>
+</div>
+` : ''}
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query: '' }) %>

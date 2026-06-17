@@ -1,0 +1,26 @@
+<%
+const content = `
+<div class="breadcrumb">
+  <a href="/">Accueil</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore">Explorer</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore/${country.continent_slug}">${country.continent_name}</a> <span class="breadcrumb-sep">›</span>
+  <span>${country.name_fr}</span>
+</div>
+<div class="section">
+  <h1 class="section-title">${country.flag_emoji} ${country.name_fr}</h1>
+  <p class="section-sub">Choisissez une région ou ethnie pour explorer ses plats traditionnels</p>
+  ${regions.length === 0 ? '<p style="text-align:center;color:var(--text-light);padding:3rem">Aucune région enregistrée pour ce pays pour le moment.</p>' : `
+  <div class="regions-grid">
+    ${regions.map(r => `
+      <a href="/explore/${country.continent_slug}/${country.slug}/${r.slug}" class="region-card">
+        <div class="region-type">${r.type === 'ethnie' ? '👥 Ethnie' : '📍 Région'}</div>
+        <div class="region-name">${r.name}</div>
+        <div class="region-count">${r.dish_count} plat(s)</div>
+      </a>
+    `).join('')}
+  </div>
+  `}
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query: '' }) %>

@@ -1,0 +1,83 @@
+<%
+// Wrapper layout
+const content = `
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✨ Propulsé par l'Intelligence Artificielle</div>
+    <h1>Chaque plat du monde,<br><span>expliqué en détail</span></h1>
+    <p>Ingrédients, calories, allergènes, histoire culturelle — explorez la gastronomie de 195 pays, classée par région et ethnie.</p>
+    <form action="/search" method="GET" class="hero-search">
+      <input type="text" name="q" placeholder="Ex: Thiéboudienne, Ramen, Akoumé..." />
+      <button type="submit">Rechercher</button>
+    </form>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">${stats.dish_count}+</div>
+        <div class="stat-label">Plats référencés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">${stats.country_count}</div>
+        <div class="stat-label">Pays couverts</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">${stats.continent_count}</div>
+        <div class="stat-label">Continents</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section">
+  <h2 class="section-title">Explorer par continent</h2>
+  <p class="section-sub">Choisissez un continent pour découvrir ses pays, régions et ethnies</p>
+  <div class="continents-grid">
+    <a href="/explore/afrique" class="continent-card">
+      <div class="continent-emoji">🌍</div>
+      <div class="continent-name">Afrique</div>
+      <div class="continent-count">54 pays · Centaines d'ethnies</div>
+    </a>
+    <a href="/explore/europe" class="continent-card">
+      <div class="continent-emoji">🏰</div>
+      <div class="continent-name">Europe</div>
+      <div class="continent-count">44 pays · Régions emblématiques</div>
+    </a>
+    <a href="/explore/asie" class="continent-card">
+      <div class="continent-emoji">🌏</div>
+      <div class="continent-name">Asie</div>
+      <div class="continent-count">49 pays · Street food légendaire</div>
+    </a>
+    <a href="/explore/ameriques" class="continent-card">
+      <div class="continent-emoji">🌎</div>
+      <div class="continent-name">Amériques</div>
+      <div class="continent-count">35 pays · Saveurs métissées</div>
+    </a>
+    <a href="/explore/oceanie" class="continent-card">
+      <div class="continent-emoji">🏝️</div>
+      <div class="continent-name">Océanie</div>
+      <div class="continent-count">14 pays · Cuisine du Pacifique</div>
+    </a>
+  </div>
+</div>
+
+<div style="background: var(--white); padding: 0.5rem 0;">
+  <div class="section">
+    <h2 class="section-title">Plats populaires</h2>
+    <p class="section-sub">Les plats les plus explorés sur FoodWorld AI</p>
+    <div style="text-align:center; color: var(--text-light); padding: 3rem;">
+      <div style="font-size:3rem;margin-bottom:1rem">🍽️</div>
+      <p>Les plats populaires apparaîtront ici au fur et à mesure des explorations.</p>
+      <a href="/explore" class="btn btn-primary" style="margin-top:1.5rem;display:inline-block">Commencer à explorer</a>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="text-align:center">
+  <h2>Pas encore inscrit ?</h2>
+  <p style="color:var(--text-light);margin:1rem 0 2rem">Créez un compte gratuit pour sauvegarder vos plats favoris et accéder à l'analyse IA complète.</p>
+  <a href="/auth/register" class="btn btn-gold">Créer un compte gratuit</a>
+  &nbsp;&nbsp;
+  <a href="/pricing" class="btn btn-outline">Voir les tarifs</a>
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query: '' }) %>

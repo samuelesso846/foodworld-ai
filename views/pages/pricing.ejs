@@ -1,0 +1,48 @@
+<%
+const content = `
+<div style="text-align:center;background:var(--green-deep);padding:3rem 2rem;color:var(--cream)">
+  <h1 style="color:var(--cream)">Tarifs simples et transparents</h1>
+  <p style="color:rgba(248,244,236,0.7);margin-top:0.5rem">Commencez gratuitement, évoluez quand vous êtes prêt</p>
+</div>
+<div class="pricing-grid">
+  <div class="pricing-card">
+    <div class="pricing-plan">Gratuit</div>
+    <div class="pricing-price">0€<span>/mois</span></div>
+    <ul class="pricing-features">
+      <li>5 recherches par jour</li>
+      <li>Navigation complète</li>
+      <li>Fiches basiques des plats</li>
+      <li>Accès mobile (PWA)</li>
+    </ul>
+    <a href="/auth/register" class="btn btn-outline btn-full">Commencer gratuitement</a>
+  </div>
+  <div class="pricing-card featured">
+    <div class="pricing-badge">⭐ Populaire</div>
+    <div class="pricing-plan">Premium</div>
+    <div class="pricing-price">3.99€<span>/mois</span></div>
+    <ul class="pricing-features">
+      <li>Recherches illimitées</li>
+      <li>Analyse IA complète</li>
+      <li>Historique des plats vus</li>
+      <li>Plats favoris sauvegardés</li>
+      <li>Comparateur nutritionnel</li>
+      <li>Sans publicité</li>
+    </ul>
+    <a href="/auth/register" class="btn btn-gold btn-full">Essayer Premium</a>
+  </div>
+  <div class="pricing-card">
+    <div class="pricing-plan">API Business</div>
+    <div class="pricing-price">49€<span>/mois</span></div>
+    <ul class="pricing-features">
+      <li>Accès API complet</li>
+      <li>10 000 requêtes/mois</li>
+      <li>Données structurées JSON</li>
+      <li>Support prioritaire</li>
+      <li>Intégration restaurant/app</li>
+    </ul>
+    <a href="mailto:contact@foodworldai.com" class="btn btn-primary btn-full">Nous contacter</a>
+  </div>
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query: '' }) %>

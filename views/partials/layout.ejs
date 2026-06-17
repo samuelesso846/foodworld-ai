@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | FoodWorld AI</title>
+  <meta name="description" content="Explorez la gastronomie mondiale. Ingrédients, calories, allergènes et histoire de chaque plat du monde." />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <span class="brand-icon">🌍</span>
+    <span class="brand-name">FoodWorld <span class="brand-ai">AI</span></span>
+  </a>
+
+  <form action="/search" method="GET" class="navbar-search">
+    <input type="text" name="q" placeholder="Rechercher un plat..." value="<%= typeof query !== 'undefined' ? query : '' %>" />
+    <button type="submit">🔍</button>
+  </form>
+
+  <div class="navbar-links">
+    <a href="/explore">Explorer</a>
+    <a href="/pricing">Tarifs</a>
+    <% if (user) { %>
+      <a href="/dashboard" class="btn-nav-user"><%= user.name.split(' ')[0] %> 👤</a>
+    <% } else { %>
+      <a href="/auth/login" class="btn-nav-login">Connexion</a>
+      <a href="/auth/register" class="btn-nav-cta">Commencer</a>
+    <% } %>
+  </div>
+</nav>
+
+<!-- CONTENU PRINCIPAL -->
+<main>
+  <%- body %>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span>🌍 FoodWorld AI</span>
+      <p>La gastronomie mondiale, expliquée par l'intelligence artificielle.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/explore">Explorer</a>
+      <a href="/search">Rechercher</a>
+      <a href="/pricing">Tarifs</a>
+      <a href="/auth/register">Inscription</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 FoodWorld AI — Tous droits réservés</p>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

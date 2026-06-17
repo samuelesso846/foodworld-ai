@@ -1,0 +1,72 @@
+<%
+const content = `
+<div class="breadcrumb">
+  <a href="/explore">Explorer</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore/${dish.continent_slug}">${dish.continent_name}</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore/${dish.continent_slug}/${dish.country_slug}">${dish.flag_emoji} ${dish.country_name}</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore/${dish.continent_slug}/${dish.country_slug}/${dish.region_slug}">${dish.region_name}</a> <span class="breadcrumb-sep">›</span>
+  <span>${dish.name}</span>
+</div>
+
+<div class="dish-detail">
+  <div class="dish-header">
+    <div class="dish-header-flag">${dish.flag_emoji} ${dish.country_name} · ${dish.region_name}</div>
+    <h1>${dish.name}</h1>
+    ${dish.name_local && dish.name_local !== dish.name ? `<div class="dish-header-local">"${dish.name_local}"</div>` : ''}
+    <p class="dish-header-desc">${dish.description || ''}</p>
+  </div>
+
+  <div class="dish-info-grid">
+    <div class="info-card"><div class="info-icon">🔥</div><div class="info-value">${dish.calories_per_portion || '?'}</div><div class="info-label">Calories</div></div>
+    <div class="info-card"><div class="info-icon">⏱️</div><div class="info-value">${dish.prep_time_minutes || '?'}</div><div class="info-label">Minutes</div></div>
+    <div class="info-card"><div class="info-icon">🍽️</div><div class="info-value">${(dish.meal_type || '?').replace('_',' ')}</div><div class="info-label">Type</div></div>
+    <div class="info-card"><div class="info-icon">👁️</div><div class="info-value">${dish.views_count}</div><div class="info-label">Vues</div></div>
+  </div>
+
+  ${dish.ingredients && dish.ingredients.length ? `
+  <div class="dish-section">
+    <h2>🥕 Ingrédients</h2>
+    <ul class="ingredients-list">
+      ${dish.ingredients.map(i => `<li>${i}</li>`).join('')}
+    </ul>
+  </div>` : ''}
+
+  ${dish.allergens && dish.allergens.length ? `
+  <div class="dish-section">
+    <h2>⚠️ Allergènes</h2>
+    <ul class="allergens-list">
+      ${dish.allergens.map(a => `<li class="allergen-tag">${a}</li>`).join('')}
+    </ul>
+  </div>` : ''}
+
+  ${dish.history ? `
+  <div class="dish-section">
+    <h2>📖 Histoire & Culture</h2>
+    <p style="line-height:1.8;color:var(--text-mid)">${dish.history}</p>
+  </div>` : ''}
+
+  ${dish.diet_tags && dish.diet_tags.length ? `
+  <div class="dish-section">
+    <h2>✅ Convient pour</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+      ${dish.diet_tags.map(t => `<span class="tag tag-green">${t}</span>`).join('')}
+    </div>
+  </div>` : ''}
+
+  ${similar.length ? `
+  <div class="dish-section">
+    <h2>🍽️ Plats similaires</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1rem">
+      ${similar.map(s => `
+        <a href="/explore/${dish.continent_slug}/${dish.country_slug}/${dish.region_slug}/${s.slug}" style="background:var(--cream);border-radius:var(--radius);padding:1rem;display:block;transition:all 0.2s">
+          <div style="font-size:1.5rem;margin-bottom:0.4rem">🍽️</div>
+          <div style="font-weight:600;font-size:0.9rem">${s.name}</div>
+          <div style="font-size:0.78rem;color:var(--text-light);margin-top:0.2rem">${s.calories_per_portion || '?'} kcal</div>
+        </a>
+      `).join('')}
+    </div>
+  </div>` : ''}
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query: '' }) %>

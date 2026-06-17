@@ -1,0 +1,43 @@
+<%
+const content = `
+<div class="breadcrumb">
+  <a href="/">Accueil</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore">Explorer</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore/${region.continent_slug}">${region.continent_name}</a> <span class="breadcrumb-sep">›</span>
+  <a href="/explore/${region.continent_slug}/${region.country_slug}">${region.flag_emoji} ${region.country_name}</a> <span class="breadcrumb-sep">›</span>
+  <span>${region.name}</span>
+</div>
+<div class="section">
+  <h1 class="section-title">${region.name}</h1>
+  <p class="section-sub">${region.type === 'ethnie' ? 'Cuisine traditionnelle de ce peuple' : 'Spécialités culinaires de cette région'}</p>
+  ${dishes.length === 0 ? `
+    <div style="text-align:center;padding:4rem;color:var(--text-light)">
+      <div style="font-size:3rem;margin-bottom:1rem">🍽️</div>
+      <p>Aucun plat enregistré pour le moment.</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem">Notre base de données s'enrichit continuellement.</p>
+    </div>
+  ` : `
+  <div class="dishes-grid">
+    ${dishes.map(d => `
+      <a href="/explore/${region.continent_slug}/${region.country_slug}/${region.slug}/${d.slug}" class="dish-card">
+        <div class="dish-card-img">🍽️</div>
+        <div class="dish-card-body">
+          <div class="dish-card-meta">
+            ${d.meal_type ? `<span class="tag tag-green">${d.meal_type.replace('_',' ')}</span>` : ''}
+            ${(d.diet_tags||[]).slice(0,1).map(t => `<span class="tag tag-gold">${t}</span>`).join('')}
+          </div>
+          <h3>${d.name}</h3>
+          <p>${d.description || ''}</p>
+        </div>
+        <div class="dish-card-footer">
+          <span class="dish-calories"><strong>${d.calories_per_portion || '?'}</strong> kcal</span>
+          <span class="btn-dish">Voir →</span>
+        </div>
+      </a>
+    `).join('')}
+  </div>
+  `}
+</div>
+`;
+%>
+<%- include('../partials/layout', { body: content, title, user, query: '' }) %>
